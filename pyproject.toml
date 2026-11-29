@@ -20,12 +20,12 @@ dev = [
 ]
 
 [project.scripts]
-send-gate = "gate.send_gate:main"
+send-gate = "agent_send_gate.send_gate:main"
 
 [tool.setuptools]
 # Flat layout holds two top-level dirs (gate, schema); only `gate` is the
 # package. Without this, setuptools refuses to build (F17 on #7).
-packages = ["gate"]
+packages = ["agent_send_gate"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -39,4 +39,4 @@ select = ["E", "F", "W", "I", "B", "UP"]
 
 [tool.mypy]
 strict = true
-files = ["gate"]
+files = ["agent_send_gate"]

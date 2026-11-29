@@ -16,8 +16,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from gate import GateError, SendGate  # noqa: E402
-from gate.send_gate import main, sign_decision  # noqa: E402
+from agent_send_gate import GateError, SendGate  # noqa: E402
+from agent_send_gate.send_gate import main, sign_decision  # noqa: E402
 
 KEY = "test-approver-secret"
 MANIFEST = {"version": 1, "tools": {"mail.send": {"tier": "send"}}}
@@ -122,7 +122,7 @@ def test_f13_request_id_is_128_bit(tmp_path):
 
 
 def test_f13_colliding_request_id_is_regenerated(tmp_path, monkeypatch):
-    import gate.send_gate as sg
+    import agent_send_gate.send_gate as sg
 
     gate = make_gate(tmp_path)
     ids = iter(["a" * 32, "a" * 32, "b" * 32])
@@ -182,12 +182,21 @@ def test_f15_readme_makes_no_stale_size_or_count_claims():
     assert "the agent cannot rewrite" not in text
 
 
-# -- F16: `python -m gate` runs the CLI without a RuntimeWarning ---------------
+# -- F16: `python -m agent_send_gate` runs the CLI without a RuntimeWarning ---------------
 
 
 def test_f16_python_dash_m_gate_runs_without_warning(tmp_path):
     proc = subprocess.run(
-        [sys.executable, "-W", "error::RuntimeWarning", "-m", "gate", "--store", str(tmp_path / "s.jsonl"), "list"],
+        [
+            sys.executable,
+            "-W",
+            "error::RuntimeWarning",
+            "-m",
+            "agent_send_gate",
+            "--store",
+            str(tmp_path / "s.jsonl"),
+            "list",
+        ],
         cwd=ROOT,
         capture_output=True,
         text=True,
