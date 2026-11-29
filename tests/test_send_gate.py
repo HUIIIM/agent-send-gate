@@ -8,7 +8,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from gate import ApprovalStore, GateError, SendGate  # noqa: E402
+from agent_send_gate import ApprovalStore, GateError, SendGate  # noqa: E402
 
 MANIFEST = {
     "version": 1,

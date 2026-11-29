@@ -30,13 +30,13 @@ agent: trying to send the email itself (tier=send)
 The human side is three commands. `approve`/`deny` sign the decision with
 `SEND_GATE_APPROVER_KEY` (set it only in the approver's and executor's
 environment, never the agent's); approvals expire after 24h by default, and
-`python -m gate.send_gate --store S verify` checks the store's hash chain:
+`python -m agent_send_gate.send_gate --store S verify` checks the store's hash chain:
 
 ```
-$ python -m gate.send_gate --store demo_store.jsonl list
+$ python -m agent_send_gate.send_gate --store demo_store.jsonl list
 f5a6849a7aa8  gmail.send_message  args={"body": "Hi, attaching invoice #1042 ...", "subject": "Invoice #1042", "to": "client@example.com"}
 
-$ python -m gate.send_gate --store demo_store.jsonl approve f5a6849a7aa8 --by you
+$ python -m agent_send_gate.send_gate --store demo_store.jsonl approve f5a6849a7aa8 --by you
 approved f5a6849a7aa8 by you
 
 $ python examples/gmail/demo.py execute f5a6849a7aa8
@@ -74,7 +74,7 @@ Two rules do most of the work:
 
 ```
 schema/tool-permissions.schema.json   JSON Schema for the manifest: declare every tool, once
-gate/send_gate.py                     The gate itself (reference implementation, ~250 lines)
+agent_send_gate/send_gate.py                   The gate itself (reference implementation, ~250 lines)
 examples/gmail/permissions.json       A mail toolset declared at honest tiers
 examples/gmail/demo.py                The runnable story above, with fake executors
 examples/gmail/README.md              How to wire this to a real MCP server

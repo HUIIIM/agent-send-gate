@@ -13,8 +13,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from gate import ApprovalStore, GateError, SendGate, StoreIntegrityError  # noqa: E402
-from gate.send_gate import GENESIS, main  # noqa: E402
+from agent_send_gate import ApprovalStore, GateError, SendGate, StoreIntegrityError  # noqa: E402
+from agent_send_gate.send_gate import GENESIS, main  # noqa: E402
 
 MANIFEST = {
     "version": 1,

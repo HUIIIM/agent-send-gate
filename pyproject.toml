@@ -25,4 +25,4 @@ select = ["E", "F", "W", "I", "B", "UP"]
 
 [tool.mypy]
 strict = true
-files = ["gate"]
+files = ["agent_send_gate"]
