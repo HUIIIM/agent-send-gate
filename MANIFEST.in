@@ -1,0 +1,5 @@
+# Source distribution contents beyond the package itself (setuptools adds
+# agent_send_gate/, README.md, LICENSE and pyproject.toml on its own).
+graft schema
+include CHANGELOG.md
+global-exclude *.jsonl *.py[cod] __pycache__

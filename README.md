@@ -33,10 +33,10 @@ environment, never the agent's); approvals expire after 24h by default, and
 `pip install .` the same CLI is also available as `send-gate`):
 
 ```
-$ python -m agent_send_gate --store demo_store.jsonl list
+$ python -m agent_send_gate --store examples/gmail/demo_store.jsonl list
 c8eb84e473b148849a9114a10de6a25f  gmail.send_message  args={"body": "Hi, attaching invoice #1042 as discussed.", "subject": "Invoice #1042", "to": "client@example.com"}
 
-$ python -m agent_send_gate --store demo_store.jsonl approve c8eb84e473b148849a9114a10de6a25f --by you
+$ python -m agent_send_gate --store examples/gmail/demo_store.jsonl approve c8eb84e473b148849a9114a10de6a25f --by you
 approved c8eb84e473b148849a9114a10de6a25f by you
 
 $ python examples/gmail/demo.py execute c8eb84e473b148849a9114a10de6a25f
