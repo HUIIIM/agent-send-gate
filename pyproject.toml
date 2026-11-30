@@ -23,8 +23,8 @@ dev = [
 send-gate = "agent_send_gate.send_gate:main"
 
 [tool.setuptools]
-# Flat layout holds two top-level dirs (gate, schema); only `gate` is the
-# package. Without this, setuptools refuses to build (F17 on #7).
+# Flat layout holds two top-level dirs (agent_send_gate, schema); only
+# `agent_send_gate` is the package. Without this, setuptools refuses to build (F17 on #7).
 packages = ["agent_send_gate"]
 
 [tool.pytest.ini_options]
