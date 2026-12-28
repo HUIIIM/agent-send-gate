@@ -1,17 +1,22 @@
-<h1 align="center">agent-send-gate</h1>
+# agent-send-gate
 
-<p align="center"><strong>Agents draft. Humans send.</strong><br/>
-A permission-tier template that physically blocks every outbound send from your agent's tools until a human approves it.</p>
+**Agents draft. Humans send.** A permission-tier template, for anyone who lets an AI agent use mail, posting or messaging
+tools, that blocks every outbound send from the agent's tools until a human approves it.
 
-<p align="center">Works with any MCP server or agent tool layer. The gate sits between the agent and the tool, so it does not live inside any one product.</p>
+一套给 AI agent 工具层用的权限分级模板：agent 只能起草，每一次对外发送都要先由人批准。
 
-<p align="center">
-<img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"/>
-<img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-blue"/>
-<img alt="Dependencies: none" src="https://img.shields.io/badge/dependencies-none-brightgreen"/>
-</p>
+| | |
+|---|---|
+| Status | early · version 0.2.0 in `pyproject.toml` and [CHANGELOG.md](CHANGELOG.md); the newest git tag is `v0.1.0`; not published to a package index |
+| Works with | Any MCP server or agent tool layer. The gate sits between the agent and the tool, so it does not live inside any one product |
+| Requirements | Python 3.10+, standard library only, no runtime dependencies |
+| CI | Tests, ruff and mypy (strict) on Python 3.10 to 3.13 for every pull request |
+| Licence | MIT ([LICENSE](LICENSE)) |
+| Contact | Security: [SECURITY.md](SECURITY.md) · Product: [vertciti.com](https://vertciti.com) |
 
----
+[Product one-pager · 产品一页纸](docs/PRODUCT.md) · [Architecture](docs/ARCHITECTURE.md) · [Self-audit checklist](CHECKLIST.md)
+
+## Overview
 
 Most agent setups hand the model a mailbox, a posting API, or a messaging account and rely on the prompt to keep it polite. Prompts fail quietly. This template takes the opposite approach: **capability, not instructions.** Every tool is declared at one of three tiers, and the `send` tier cannot execute on the agent's word alone. It is recorded, queued, and stopped, until a human approves that exact request out of band.
 
@@ -98,6 +103,11 @@ What this template deliberately does not do:
 - **It is not a sandbox.** It governs outbound sends, not code execution, file access, or what the agent reads. Pair it with your own controls for those.
 - **Approval quality is on the human.** The gate guarantees a human sees the real recipient and content before anything leaves. It cannot make them read it.
 - **The reference store is a file.** Single-process JSON lines are for clarity and small setups. The rules are the product; move them onto your database and UI without changing them.
+
+## Security
+
+Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md), not in a public issue. The approver secret
+`SEND_GATE_APPROVER_KEY` belongs only in the approver's and executor's environment; see [.env.example](.env.example).
 
 ## License
 

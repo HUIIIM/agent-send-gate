@@ -1,0 +1,28 @@
+# Local hooks that mirror .github/workflows/ci.yml, using the tools already installed from the
+# hash-locked file; nothing is downloaded.
+#   python -m pip install --require-hashes --no-deps -r requirements-dev.lock
+#   pip install pre-commit && pre-commit install --hook-type pre-commit --hook-type pre-push
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check (as in CI)
+        entry: ruff check .
+        language: system
+        pass_filenames: false
+      - id: ruff-format
+        name: ruff format --check (as in CI)
+        entry: ruff format --check .
+        language: system
+        pass_filenames: false
+      - id: mypy
+        name: mypy (as in CI)
+        entry: mypy
+        language: system
+        pass_filenames: false
+      - id: pytest
+        name: pytest (as in CI)
+        entry: pytest -q
+        language: system
+        pass_filenames: false
+        stages: [pre-push]

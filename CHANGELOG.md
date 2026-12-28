@@ -19,4 +19,5 @@ First tagged release. Every change below landed through a reviewed pull request;
 
 ### Added
 
+- Product one-pager, architecture note, `.env.example` and pre-commit hooks that mirror CI. CODEOWNERS, Dependabot, secret scanning, CodeQL, dependency review and OpenSSF Scorecard workflows. The README header is a fact table instead of badges.
 - CI on Python 3.10-3.13 with hash-locked dev tools (#12), and an `ivv/verdict` commit status from the independent-assessment gate (#14).
