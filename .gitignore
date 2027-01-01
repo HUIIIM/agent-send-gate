@@ -3,6 +3,9 @@ __pycache__/
 .pytest_cache/
 demo_store.jsonl
 *.jsonl
+*.jsonl.head
+*.jsonl.lock
 *.egg-info/
 build/
 dist/
+.env
